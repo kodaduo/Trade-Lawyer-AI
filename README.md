@@ -1,49 +1,31 @@
-⚖️ KodaDuo — Trade Lawyer AI
+# ⚖️ Trade Lawyer AI
 
+[![🤗 Hugging Face](https://shields.io)](https://huggingface.co)
+[![GitHub](https://shields.io)](https://github.com)
+[![Languages](https://shields.io)](#highlights)
 
+Private, on-device assistant for auditing global sales contracts and exporting Word drafts.
 
+## Highlights
 
-An open-source assistant built to inspect cross-border trade agreements locally without sending sensitive files to third-party cloud services.
+- Evaluates cross-border clauses on a 0–100 scale, spots trade-rule conflicts, and drafts revised wording.
+- Works across English, Japanese, Uzbek, and Russian legal text.
+- Generates sign-ready Word files without sending confidential deals to external servers.
+- Ships local low-rank adapter weights for offline startup.
 
-Features
+## Setup
 
-• Clause risk review: Scores commercial terms from 0 to 100, flags international trade rule conflicts, and suggests revised wording.
-• Four-language support: Handles contract review and drafting in English, Japanese, Uzbek, and Russian.
-• Word export: Produces downloadable .docx sales agreement drafts ready for human sign-off.
-• Bundled adapter: Ships fine-tuned adapter weights inside ./lora_adapter for offline execution.
+- Base model: 7B instruction backbone adapted via 4-bit QLoRA (rank 16, alpha 16).
+- Corpus: 3,126 filtered examples combining open legal sets and international sales cases.
+- Recorded loss: 0.000121 on train and 0.000066 on validation.
+- 🤗 Model page: https://huggingface.co
 
-Model Details & Training Summary
+## Run Locally
 
-• Backbone: Qwen 2.5 7B instruction model adapted via 4-bit QLoRA (r=16, alpha=16).
-• Curated corpus: 3,126 filtered examples drawn from public contract benchmarks, legal Q&A forums, and custom trade cases.
-• Recorded loss: Training reached 0.000121 and validation reached 0.000066.
-• 🤗 Model hub: Hosted at https://huggingface.co/kodaduo/tradelawyer.
+Clone `https://github.com`, install the listed Python packages, and launch the local entry script.
 
-Repository Layout
+## Included Files & Notes
 
-• app.py — Interactive application entry point.
-• lora_adapter/ — Local adapter weights and tokenizer configuration.
-• output/ — Sample input prompt and generated contract review file.
-• requirements.txt — Python package dependencies.
-
-Quick Start
-
-bash
-git clone https://github.com/kodaduo/Trade-Lawyer-AI.git
-cd Trade-Lawyer-AI
-pip install -r requirements.txt
-python app.py
-Koddan ehtiyotkorlik bilan foydalaning.
-
-Sample Outputs
-
-Inspect the ./output directory to view the test prompt alongside the model's generated audit file. Running that exact prompt against the unadapted 7B model makes it straightforward to compare response quality side by side.
-
-Research Notes & Limitations
-
-• Outputs support engineering evaluation and legal research only; licensed counsel must review binding agreements.
-• Because the recorded validation loss is near zero, future updates should add group-split unseen benchmarks across all four languages.
-
-Team
-
-Created by the two-engineer KodaDuo team focusing on private, domain-adapted language models.
+- Adapter tensors sit inside the weights folder, while sample prompts and generated review files live in the results directory.
+- Intended strictly for engineering tests and academic study rather than formal legal counsel; test on unseen deals to verify generalization.
+- Built by a two-engineer team focused on private domain models.
