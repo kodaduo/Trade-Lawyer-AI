@@ -22,5 +22,5 @@ pip install -r requirements.txt
 python app.py
 ```
 
-## 👥 Authors — KodaDuo AI Lab
+## 👥 Authors — KodaDuo 
 Built by **KodaDuo**, a two-engineer AI team focused on developing domain-specific, enterprise-grade AI agents.
