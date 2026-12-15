@@ -24,3 +24,6 @@ python app.py
 
 ## 👥 Authors — KodaDuo 
 Built by **KodaDuo**, a two-engineer AI team focused on developing domain-specific, enterprise-grade AI agents.
+
+**hugging face**
+https://huggingface.co/kodaduo/tradelawyer
