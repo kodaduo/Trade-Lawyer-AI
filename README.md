@@ -1,8 +1,8 @@
 # ⚖️ Trade Lawyer AI
 
-[![🤗 Hugging Face](https://shields.io)](https://huggingface.co)
-[![GitHub](https://shields.io)](https://github.com)
-[![Languages](https://shields.io)](#highlights)
+[![🤗 Hub](https://shields.io🤗_Hub-Weights-FFD21E?style=for-the-badge)](https://huggingface.co)
+[![Code](https://shields.io)](https://github.com)
+[![Local](https://shields.io)](#run)
 
 Private, on-device assistant for auditing global sales contracts and exporting Word drafts.
 
