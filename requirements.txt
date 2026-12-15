@@ -1,0 +1,7 @@
+unsloth
+transformers>=4.45.0
+torch
+gradio>=4.44.0
+pypdf
+python-docx
+huggingface_hub
