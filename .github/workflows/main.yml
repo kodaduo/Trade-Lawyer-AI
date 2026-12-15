@@ -1,0 +1,28 @@
+name: Import GGUF to GitHub Releases
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import-model:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download GGUF from Hugging Face
+        run: |
+          curl -L -o codeshield-ai-q4_k_m.gguf "https://huggingface.co/kodaduo/CodeShield-AI-Q4_K_M-GGUF/resolve/main/codeshield-ai-q4_k_m.gguf"
+
+      - name: Split into 1.6GB parts for GitHub limit
+        run: |
+          split -b 1600M -d -a 2 codeshield-ai-q4_k_m.gguf codeshield-ai-q4_k_m.gguf.part
+          rm codeshield-ai-q4_k_m.gguf
+
+      - name: Publish to GitHub Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create v1.0.0 codeshield-ai-q4_k_m.gguf.part* \
+            --repo "${{ github.repository }}" \
+            --title "CodeShield-AI v1.0.0 (GGUF Q4_K_M)" \
+            --notes "Birlashtirish: \`cat codeshield-ai-q4_k_m.gguf.part* > codeshield-ai-q4_k_m.gguf\`"
